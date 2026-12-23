@@ -1,0 +1,55 @@
+{
+  "name": "@driftstack/mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.driftstackdev/mcp",
+  "description": "Stdio bridge from any MCP client to the Driftstack MCP server: iPhone Safari browser sessions in the cloud.",
+  "homepage": "https://docs.driftstack.io/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/driftstackdev/driftstack-mcp.git"
+  },
+  "type": "module",
+  "bin": {
+    "driftstack-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json --incremental --tsBuildInfoFile ../../.tsc-incremental/mcp-server.tsbuildinfo",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5"
+  },
+  "keywords": [
+    "driftstack",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "iphone",
+    "safari",
+    "automation"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
